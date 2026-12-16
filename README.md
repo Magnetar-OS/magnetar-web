@@ -24,9 +24,13 @@ pnpm preview    # serve dist/
 pnpm test       # build, then check the built page (tests/site.test.mjs)
 ```
 
-`astro check` needs TypeScript 6: TypeScript 7's native compiler does not yet
-expose the API it uses, and `@astrojs/check` accepts only `^5 || ^6`. That is
-why `package.json` pins `typescript` to exactly `6.0.3`, the last 6.x release.
+Type-checking runs through `tsc` itself: `@astrojs/ts-content-mapper`
+(registered under `contentMappers` in `tsconfig.json`) lets TypeScript 7.1+
+read `.astro` files, and `pnpm check` runs `astro sync` and then
+`tsc --noEmit --runExternalCode` (the flag lets tsc load the mapper from
+`node_modules`). It replaces `astro check`, whose `@astrojs/check` accepts
+only TypeScript 5 or 6. TypeScript 7.1 is a release candidate, so
+`package.json` names `7.1.1-rc` exactly; move it to `^7.1` once 7.1.0 is out.
 
 ## Layout
 
